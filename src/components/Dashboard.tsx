@@ -16,19 +16,27 @@ export function Dashboard({ saved }: DashboardProps) {
   return (
     <>
       <SearchBar onSearch={search} />
-      <section aria-label="Результат">
-        {weatherState.status === 'idle' && <p>Введите город, чтобы узнать погоду.</p>}
-        {weatherState.status === 'loading' && <output>Загрузка…</output>}
-        {weatherState.status === 'error' && <p role="alert">{weatherState.message}</p>}
-        {weatherState.status === 'success' && (
-          <WeatherCard
-            weather={weatherState.weather}
-            isSaved={isSaved(weatherState.weather)}
-            onSave={() => save(weatherState.weather)}
-          />
-        )}
-      </section>
-      <SavedLocations locations={locations} dispatch={dispatch} />
+      <div className="dashboard">
+        <section aria-label="Результат" className="panel current">
+          {weatherState.status === 'idle' && (
+            <p className="muted">Введите город, чтобы узнать погоду.</p>
+          )}
+          {weatherState.status === 'loading' && <output className="loading">Загрузка…</output>}
+          {weatherState.status === 'error' && (
+            <p role="alert" className="error">
+              {weatherState.message}
+            </p>
+          )}
+          {weatherState.status === 'success' && (
+            <WeatherCard
+              weather={weatherState.weather}
+              isSaved={isSaved(weatherState.weather)}
+              onSave={() => save(weatherState.weather)}
+            />
+          )}
+        </section>
+        <SavedLocations locations={locations} dispatch={dispatch} />
+      </div>
       <footer>
         <ErrorTrigger />
       </footer>

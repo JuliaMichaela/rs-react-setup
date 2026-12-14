@@ -18,33 +18,43 @@ export function SavedLocationItem({ location, dispatch }: SavedLocationItemProps
   useRefreshLocation(location, dispatch);
 
   return (
-    <li>
+    <li className="saved-row">
       <h3>{name}</h3>
       {weather ? (
         <>
-          <p>{formatTemperature(fromCelsius(weather.tempC, units), units)}</p>
-          <p>Обновлено в {formatTime(weather.fetchedAt)}</p>
+          <p className="temperature">
+            {formatTemperature(fromCelsius(weather.tempC, units), units)}
+          </p>
+          <p className="updated">Обновлено в {formatTime(weather.fetchedAt)}</p>
         </>
       ) : (
-        <p>Погода ещё не загружена.</p>
+        <p className="updated">Погода ещё не загружена.</p>
       )}
-      {status === 'loading' && <output>Обновление…</output>}
-      {status === 'error' && <p role="alert">{error}</p>}
-      <button
-        type="button"
-        aria-label={`Обновить ${name}`}
-        disabled={status === 'loading'}
-        onClick={() => dispatch({ type: 'refreshStart', id })}
-      >
-        Обновить
-      </button>
-      <button
-        type="button"
-        aria-label={`Удалить ${name}`}
-        onClick={() => dispatch({ type: 'remove', id })}
-      >
-        Удалить
-      </button>
+      {status === 'loading' && <output className="loading">Обновление…</output>}
+      {status === 'error' && (
+        <p role="alert" className="error">
+          {error}
+        </p>
+      )}
+      <div className="actions">
+        <button
+          type="button"
+          className="secondary"
+          aria-label={`Обновить ${name}`}
+          disabled={status === 'loading'}
+          onClick={() => dispatch({ type: 'refreshStart', id })}
+        >
+          Обновить
+        </button>
+        <button
+          type="button"
+          className="secondary"
+          aria-label={`Удалить ${name}`}
+          onClick={() => dispatch({ type: 'remove', id })}
+        >
+          Удалить
+        </button>
+      </div>
     </li>
   );
 }

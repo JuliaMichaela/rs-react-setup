@@ -29,7 +29,7 @@ export function SearchBar({ onSearch }: SearchBarProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="search" onSubmit={handleSubmit}>
       <label>
         Город
         <input type="text" value={city} onChange={(event) => setCity(event.target.value)} />

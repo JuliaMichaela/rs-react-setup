@@ -9,9 +9,12 @@ export function App() {
 
   return (
     <main>
-      <h1>Weather Dashboard</h1>
+      <header>
+        <span className="brand">МЕТЕО</span>
+        <h1>Weather Dashboard</h1>
+      </header>
       {saved.storageFailed && (
-        <p role="alert">
+        <p role="alert" className="warning">
           Не удалось сохранить последние изменения. После перезагрузки они могут потеряться.
         </p>
       )}

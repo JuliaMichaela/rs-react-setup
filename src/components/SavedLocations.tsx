@@ -10,10 +10,10 @@ interface SavedLocationsProps {
 
 export function SavedLocations({ locations, dispatch }: SavedLocationsProps) {
   return (
-    <section aria-label="Сохранённые города">
+    <section aria-label="Сохранённые города" className="panel saved">
       <h2>Сохранённые города</h2>
       {locations.length === 0 ? (
-        <p>Здесь появятся города, которые вы сохраните.</p>
+        <p className="muted">Здесь появятся города, которые вы сохраните.</p>
       ) : (
         <ul>
           {locations.map((location) => (

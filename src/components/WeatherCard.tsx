@@ -11,7 +11,7 @@ export function WeatherCard({ weather, isSaved, onSave }: WeatherCardProps) {
   return (
     <>
       <h2>{weather.name}</h2>
-      <p>{formatTemperature(weather.temperature, weather.units)}</p>
+      <p className="temperature">{formatTemperature(weather.temperature, weather.units)}</p>
       <button type="button" disabled={isSaved} onClick={onSave}>
         {isSaved ? 'Город сохранён' : 'Сохранить город'}
       </button>

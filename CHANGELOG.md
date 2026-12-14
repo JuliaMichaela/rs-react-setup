@@ -108,3 +108,11 @@
   - Error Boundary placement and recovery: «граница вокруг Dashboard оставляет заголовок и предупреждение видимыми при ошибке. Сброс текущего поиска допустим: его можно повторить, а сохранённый список должен переживать восстановление.»
 - **Concepts explained:** —
 - **TODO:** none of the task's decision points remain open. Remaining before deploy: review and commit the uncommitted work, push, enable `DEPLOY_PAGES`, check the public link.
+
+## 2026-12-14 — Visual style
+
+- **Did:** Added `src/index.css` (plain CSS, no component library) and imported it in `main.tsx`; added class names to the components. The palette, typography, form, panels, spacing and layout follow the separately published demo project (`weather-dashboard-demo`, built with AI earlier). Search form on one row; the current weather (dark panel) and the saved cities (white panel) sit side by side, and below 600px everything goes into one column. Loading, search and refresh errors, the storage warning and the Error Boundary fallback got matching styles. Texts, roles, headings and logic were not changed; all existing tests still pass. Checked locally in the browser at desktop and 375px width: idle, error, filled card, saved card, refresh error, storage warning, fallback and recovery, no horizontal scroll. CSS written by the AI on the student's request.
+- **Options considered:** —
+- **Decision & justification:** Student's choice: «Хочу оформление как здесь: https://juliamichaela.github.io/weather-dashboard-demo/ … На телефоне блоки должны идти в одну колонку. Используй обычный CSS без библиотек компонентов.»
+- **Concepts explained:** —
+- **TODO:** student reviews the look locally; commit and deploy only on the student's instruction.

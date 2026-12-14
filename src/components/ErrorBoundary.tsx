@@ -27,7 +27,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <section role="alert">
+        <section role="alert" className="panel fallback">
           <h2>Что-то пошло не так</h2>
           <p>
             Эта часть приложения не смогла отобразиться. Нажмите «Восстановить», чтобы попробовать

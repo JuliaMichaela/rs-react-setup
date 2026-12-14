@@ -9,7 +9,7 @@ export function ErrorTrigger() {
   }
 
   return (
-    <button type="button" onClick={() => setShouldThrow(true)}>
+    <button type="button" className="secondary" onClick={() => setShouldThrow(true)}>
       Проверить ошибку
     </button>
   );
