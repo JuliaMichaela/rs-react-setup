@@ -27,3 +27,19 @@
 - **Decision & justification:** Student chose GitHub Pages; first publication deferred by student until the app works.
 - **Concepts explained:** why a project site under `/<repo>/` needs Vite `base`; Pages deploys via GitHub Actions.
 - **TODO:** set `DEPLOY_PAGES=true` and push once the app is ready; add the live link to the PR.
+
+## 2026-12-14 — SearchBar component
+
+- **Did:** Added `src/types.ts` (`Units`, `Status`, `SavedLocation` per TASK.md), `src/components/SearchBar.tsx` and `SearchBar.test.tsx`. The code was written by the AI to the student's detailed spec (props, local state, labels, °C default, `preventDefault`, trim, no search on field change, test cases); not yet wired into `App`. Left uncommitted for the student's review.
+- **Options considered:** follows the logged "Search form state" decision; units select narrowed to `Units` with a type guard instead of a cast.
+- **Decision & justification:** Implements the student's earlier decision (state in `SearchBar`, card updates only on submit) — see "Search form state".
+- **Concepts explained:** controlled inputs; `preventDefault` on form submit; querying by label/role and `userEvent` in RTL tests.
+- **TODO:** student to review the diff and explain it back; wire `SearchBar` into `App`; `useState` vs `useReducer` for saved locations.
+
+## 2026-12-14 — SearchBar review fix
+
+- **Did:** The student reviewed the SearchBar diff with Codex; that review found a gap: the success test typed `Ростов-на-Дону` without spaces, so it would not catch `onSearch` receiving the raw `city` instead of `trimmed`. On the student's request the test now types `' Ростов-на-Дону '` and still expects `'Ростов-на-Дону'`. Confirmed the test fails if `onSearch(city, units)` is used instead of `trimmed`.
+- **Options considered:** n/a — test fix requested by the student.
+- **Decision & justification:** Student accepted the fix: the whitespace-only test only checks that an empty search is skipped and would miss a bug where the untrimmed city is passed on.
+- **Review summary:** `preventDefault()` cancels the browser's default form submission so the page doesn't reload and React handles the search; `trim()` removes accidental spaces at the edges, and if the string is empty afterwards no request is made; querying by label and role finds elements the way a user or screen reader perceives them, so the test keeps working if a CSS class changes.
+- **TODO:** wire `SearchBar` into `App`; `useState` vs `useReducer` for saved locations.
