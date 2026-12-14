@@ -1,20 +1,33 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { useState } from 'react';
+import { SearchBar } from './components/SearchBar';
+import type { Units } from './types';
+
+interface SearchQuery {
+  city: string;
+  units: Units;
+}
+
+const unitsLabel: Record<Units, string> = {
+  metric: '°C',
+  imperial: '°F',
+};
+
 export function App() {
+  const [query, setQuery] = useState<SearchQuery | null>(null);
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <h1>Weather Dashboard</h1>
+      <SearchBar onSearch={(city, units) => setQuery({ city, units })} />
+      <section aria-label="Результат">
+        {query ? (
+          <p>
+            Город: {query.city}, единицы: {unitsLabel[query.units]}
+          </p>
+        ) : (
+          <p>Введите город, чтобы узнать погоду.</p>
+        )}
+      </section>
     </main>
   );
 }

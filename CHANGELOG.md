@@ -43,3 +43,11 @@
 - **Decision & justification:** Student accepted the fix: the whitespace-only test only checks that an empty search is skipped and would miss a bug where the untrimmed city is passed on.
 - **Review summary:** `preventDefault()` cancels the browser's default form submission so the page doesn't reload and React handles the search; `trim()` removes accidental spaces at the edges, and if the string is empty afterwards no request is made; querying by label and role finds elements the way a user or screen reader perceives them, so the test keeps working if a CSS class changes.
 - **TODO:** wire `SearchBar` into `App`; `useState` vs `useReducer` for saved locations.
+
+## 2026-12-14 — Wire SearchBar into App
+
+- **Did:** `App` renders `SearchBar` and a result area (`<section aria-label="Результат">`); on submit it stores the submitted city and units in `useState` and shows them. `App.test.tsx` checks the empty state, the shown result after submit, and that editing the form afterwards does not change the shown result. Code written by the AI on the student's request; API and saved locations are the next step.
+- **Options considered:** follows the logged "Search form state" decision (form keeps its own draft; `App` only receives submitted values).
+- **Decision & justification:** Implements the student's earlier decision — see "Search form state".
+- **Concepts explained:** lifting submitted values up via a callback prop; `getByRole('region', { name })` needs an accessible name on `<section>`.
+- **TODO:** fetch weather for the submitted query (loading/error, `useEffect` cleanup); `useState` vs `useReducer` for saved locations.
