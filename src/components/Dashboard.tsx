@@ -1,0 +1,37 @@
+import type { SavedLocationsApi } from '../hooks/useSavedLocations';
+import { useWeatherSearch } from '../hooks/useWeatherSearch';
+import { ErrorTrigger } from './ErrorTrigger';
+import { SavedLocations } from './SavedLocations';
+import { SearchBar } from './SearchBar';
+import { WeatherCard } from './WeatherCard';
+
+interface DashboardProps {
+  saved: SavedLocationsApi;
+}
+
+export function Dashboard({ saved }: DashboardProps) {
+  const { weatherState, search } = useWeatherSearch();
+  const { locations, dispatch, isSaved, save } = saved;
+
+  return (
+    <>
+      <SearchBar onSearch={search} />
+      <section aria-label="Результат">
+        {weatherState.status === 'idle' && <p>Введите город, чтобы узнать погоду.</p>}
+        {weatherState.status === 'loading' && <output>Загрузка…</output>}
+        {weatherState.status === 'error' && <p role="alert">{weatherState.message}</p>}
+        {weatherState.status === 'success' && (
+          <WeatherCard
+            weather={weatherState.weather}
+            isSaved={isSaved(weatherState.weather)}
+            onSave={() => save(weatherState.weather)}
+          />
+        )}
+      </section>
+      <SavedLocations locations={locations} dispatch={dispatch} />
+      <footer>
+        <ErrorTrigger />
+      </footer>
+    </>
+  );
+}

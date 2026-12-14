@@ -1,78 +1,15 @@
 import { act, render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { App } from './App';
+import {
+  fakeOpenMeteo,
+  gate,
+  jsonResponse,
+  mockOpenMeteo,
+  openMeteo,
+  search,
+} from './test/openMeteo';
 
-interface Place {
-  name: string;
-  country: string;
-  latitude: number;
-  longitude: number;
-}
-
-const places: Record<string, Place> = {
-  'Ростов-на-Дону': {
-    name: 'Ростов-на-Дону',
-    country: 'Россия',
-    latitude: 47.22,
-    longitude: 39.71,
-  },
-  Москва: { name: 'Москва', country: 'Россия', latitude: 55.75, longitude: 37.62 },
-};
-
-function jsonResponse(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
-}
-
-// Fake Open-Meteo: geocoding by name, forecast by coordinates and units.
-function openMeteo(input: string | URL | Request) {
-  const url = new URL(String(input));
-  if (url.hostname.startsWith('geocoding')) {
-    const place = places[url.searchParams.get('name') ?? ''];
-    return jsonResponse(place ? { results: [place] } : {});
-  }
-  const fahrenheit = url.searchParams.get('temperature_unit') === 'fahrenheit';
-  const moscow = url.searchParams.get('latitude') === '55.75';
-  const temperature = moscow ? 5 : fahrenheit ? 31 : -0.6;
-  return jsonResponse({ current: { temperature_2m: temperature, weather_code: 3 } });
-}
-
-function fakeOpenMeteo(input: string | URL | Request) {
-  return Promise.resolve(openMeteo(input));
-}
-
-// A promise the test resolves by hand, to control when a response arrives.
-function gate() {
-  let release: (() => void) | undefined;
-  const promise = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  return { promise, open: () => release?.() };
-}
-
-const fetchMock = vi.fn<typeof fetch>();
-
-beforeEach(() => {
-  fetchMock.mockReset();
-  fetchMock.mockImplementation(fakeOpenMeteo);
-  vi.stubGlobal('fetch', fetchMock);
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
-
-async function search(city: string, units: '°C' | '°F' = '°C') {
-  const user = userEvent.setup();
-  const cityInput = screen.getByLabelText('Город');
-  await user.clear(cityInput);
-  await user.type(cityInput, city);
-  await user.selectOptions(screen.getByLabelText('Единицы'), units);
-  await user.click(screen.getByRole('button', { name: 'Найти' }));
-  return user;
-}
+const fetchMock = mockOpenMeteo();
 
 function resultArea() {
   return screen.getByRole('region', { name: 'Результат' });

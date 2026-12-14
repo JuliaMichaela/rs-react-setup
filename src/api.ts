@@ -10,6 +10,7 @@ export interface CurrentWeather {
   units: Units;
   temperature: number;
   code: number;
+  fetchedAt: number;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -57,15 +58,16 @@ async function findPlace(city: string, signal: AbortSignal) {
   return { name: `${first.name}${country}`, latitude: first.latitude, longitude: first.longitude };
 }
 
-export async function fetchCurrentWeather(
-  city: string,
+/** Current weather at known coordinates; `temperature` is in the requested units. */
+export async function fetchWeatherAt(
+  latitude: number,
+  longitude: number,
   units: Units,
   signal: AbortSignal,
-): Promise<CurrentWeather> {
-  const place = await findPlace(city, signal);
+): Promise<{ temperature: number; code: number }> {
   const params = new URLSearchParams({
-    latitude: String(place.latitude),
-    longitude: String(place.longitude),
+    latitude: String(latitude),
+    longitude: String(longitude),
     current: 'temperature_2m,weather_code',
     temperature_unit: units === 'imperial' ? 'fahrenheit' : 'celsius',
   });
@@ -78,5 +80,15 @@ export async function fetchCurrentWeather(
   ) {
     throw new Error('Сервис погоды вернул неполные данные. Попробуйте позже.');
   }
-  return { ...place, units, temperature: current.temperature_2m, code: current.weather_code };
+  return { temperature: current.temperature_2m, code: current.weather_code };
+}
+
+export async function fetchCurrentWeather(
+  city: string,
+  units: Units,
+  signal: AbortSignal,
+): Promise<CurrentWeather> {
+  const place = await findPlace(city, signal);
+  const weather = await fetchWeatherAt(place.latitude, place.longitude, units, signal);
+  return { ...place, units, ...weather, fetchedAt: Date.now() };
 }
