@@ -18,6 +18,8 @@ import react from '@vitejs/plugin-react';
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages serves the app at https://<user>.github.io/rs-react-setup/
+  base: '/rs-react-setup/',
   plugins: [react()],
   test: {
     globals: true,
