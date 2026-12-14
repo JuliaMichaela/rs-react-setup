@@ -1,20 +1,26 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import { Dashboard } from './components/Dashboard';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { useSavedLocations } from './hooks/useSavedLocations';
+
 export function App() {
+  // Saved locations live above the Error Boundary, so «Восстановить» does not drop
+  // cities that exist only in memory (e.g. when localStorage is blocked).
+  const saved = useSavedLocations();
+
   return (
     <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+      <header>
+        <span className="brand">МЕТЕО</span>
+        <h1>Weather Dashboard</h1>
+      </header>
+      {saved.storageFailed && (
+        <p role="alert" className="warning">
+          Не удалось сохранить последние изменения. После перезагрузки они могут потеряться.
+        </p>
+      )}
+      <ErrorBoundary>
+        <Dashboard saved={saved} />
+      </ErrorBoundary>
     </main>
   );
 }
